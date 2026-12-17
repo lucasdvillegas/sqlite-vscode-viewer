@@ -1,0 +1,118 @@
+{
+  "name": "sqlite-studio",
+  "displayName": "SQLite Studio",
+  "description": "Visor y editor SQLite local, gratuito y de código abierto para VS Code. Explora tablas, edita y elimina filas, guarda cambios y ejecuta consultas SQL.",
+  "version": "0.1.0",
+  "publisher": "lucas",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lucasdvillegas/sqlite-vscode-viewer.git"
+  },
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Data Science",
+    "Other"
+  ],
+  "keywords": [
+    "sqlite",
+    "sqlite3",
+    "sql",
+    "database",
+    "db",
+    "viewer",
+    "explorer",
+    "editor",
+    "sqlite-editor",
+    "database-editor"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./dist/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true,
+      "description": "En workspaces no confiables, SQLite Studio abre las bases de datos en modo solo lectura y no permite guardar cambios."
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "SQLite Studio necesita acceso al archivo de la base de datos mediante el sistema de archivos del workspace."
+    }
+  },
+  "activationEvents": [
+    "onCustomEditor:sqliteStudio.editor",
+    "onCommand:sqliteStudio.openDatabase"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "sqliteStudio.editor",
+        "displayName": "SQLite Studio",
+        "selector": [
+          {
+            "filenamePattern": "*.sqlite"
+          },
+          {
+            "filenamePattern": "*.sqlite3"
+          },
+          {
+            "filenamePattern": "*.db"
+          },
+          {
+            "filenamePattern": "*.db3"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "sqliteStudio.openDatabase",
+        "title": "Abrir base de datos",
+        "category": "SQLite Studio",
+        "icon": "$(database)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "sqliteStudio.openDatabase",
+          "when": "resourceExtname == .sqlite || resourceExtname == .sqlite3 || resourceExtname == .db || resourceExtname == .db3",
+          "group": "navigation@90"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js --production",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:unit",
+    "test:unit": "vitest run",
+    "sample": "node scripts/create-demo-db.mjs",
+    "icon": "node scripts/create-icon.mjs",
+    "package": "vsce package",
+    "vscode:prepublish": "npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@tanstack/react-table": "^8.21.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/sql.js": "^1.16.1",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.4"
+  }
+}
