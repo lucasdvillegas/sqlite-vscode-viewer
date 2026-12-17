@@ -4,26 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <title>SQLite Studio — Editor SQLite gratuito y open source para VS Code</title>
-  <meta name="description" content="Extensión gratuita y open source para VS Code: abre archivos .sqlite, .sqlite3 y .db, edita celdas, inserta y elimina filas, revisa la estructura y ejecuta SQL de solo lectura. Sin cuentas, servidores ni métodos de pago.">
+  <title>SQLite Studio — Edita tu base SQLite sin salir de VS Code</title>
+  <meta name="description" content="Extensión gratuita y open source para VS Code. Abre archivos .sqlite, .sqlite3 y .db, edita celdas, inserta y elimina filas, y guarda cuando tú decidas. Sin cuentas ni métodos de pago.">
   <meta name="author" content="Lucas Villegas">
-  <meta name="theme-color" content="#070b11">
+  <meta name="theme-color" content="#1b1b1a">
   <link rel="canonical" href="https://lucasdvillegas.github.io/sqlite-vscode-viewer/">
-  <link rel="icon" type="image/png" href="assets/icon.png">
-  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="SQLite Studio">
-  <meta property="og:title" content="SQLite Studio — Tu base SQLite, editable sin salir de VS Code">
+  <meta property="og:title" content="SQLite Studio — Tu base SQLite, editable en VS Code">
   <meta property="og:description" content="Edita celdas, inserta y elimina filas, explora la estructura y lanza SQL de solo lectura. Gratis, local y open source.">
   <meta property="og:url" content="https://lucasdvillegas.github.io/sqlite-vscode-viewer/">
-  <meta property="og:image" content="https://lucasdvillegas.github.io/sqlite-vscode-viewer/assets/screenshots/hero.jpg">
+  <meta property="og:image" content="https://lucasdvillegas.github.io/sqlite-vscode-viewer/assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SQLite Studio — Editor SQLite gratuito para VS Code">
+  <meta name="twitter:title" content="SQLite Studio — Edita tu base SQLite en VS Code">
   <meta name="twitter:description" content="Edita celdas, inserta y elimina filas y ejecuta SQL de solo lectura. Gratis, local y open source.">
 
-  <link rel="preload" as="image" href="assets/screenshots/hero.jpg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-latin.woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
   <script defer src="assets/app.js"></script>
 </head>
@@ -32,8 +31,8 @@
     <symbol id="i-github" viewBox="0 0 24 24">
       <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.77 1.04.77 2.1v3.13c0 .31.21.67.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/>
     </symbol>
-    <symbol id="i-check" viewBox="0 0 24 24">
-      <path d="M20 6 9 17l-5-5"/>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M8 7h9v9"/>
     </symbol>
     <symbol id="i-arrow-right" viewBox="0 0 24 24">
       <path d="M5 12h14M13 6l6 6-6 6"/>
@@ -41,33 +40,21 @@
     <symbol id="i-arrow-down" viewBox="0 0 24 24">
       <path d="M12 5v14M6 13l6 6 6-6"/>
     </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" rx="2"/>
+      <path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>
+    </symbol>
     <symbol id="i-database" viewBox="0 0 24 24">
-      <ellipse cx="12" cy="5" rx="8" ry="3"/>
-      <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/>
-      <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>
+      <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/>
+      <path d="M4.5 5.5v6.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V5.5"/>
+      <path d="M4.5 12v6.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V12"/>
     </symbol>
-    <symbol id="i-edit" viewBox="0 0 24 24">
-      <path d="M12 20h9"/>
-      <path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+    <symbol id="i-code" viewBox="0 0 24 24">
+      <path d="M8 7 3 12l5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/>
     </symbol>
-    <symbol id="i-row-plus" viewBox="0 0 24 24">
-      <rect x="3" y="4" width="18" height="16" rx="2"/>
-      <path d="M12 8v8M8 12h8"/>
-    </symbol>
-    <symbol id="i-trash" viewBox="0 0 24 24">
-      <path d="M3 6h18"/>
-      <path d="M8 6V4h8v2"/>
-      <path d="M19 6l-1 14H6L5 6"/>
-      <path d="M10 11v6M14 11v6"/>
-    </symbol>
-    <symbol id="i-save" viewBox="0 0 24 24">
-      <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
-      <path d="M7 3v6h8V3"/>
-      <path d="M7 21v-7h10v7"/>
-    </symbol>
-    <symbol id="i-columns" viewBox="0 0 24 24">
-      <rect x="3" y="4" width="18" height="16" rx="2"/>
-      <path d="M3 10h18M9 10v10"/>
+    <symbol id="i-monitor" viewBox="0 0 24 24">
+      <rect x="2" y="3" width="20" height="14" rx="2"/>
+      <path d="M8 21h8M12 17v4"/>
     </symbol>
     <symbol id="i-terminal" viewBox="0 0 24 24">
       <path d="M4 17l6-5-6-5"/>
@@ -77,558 +64,424 @@
       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
       <path d="M9 12l2 2 4-4"/>
     </symbol>
-    <symbol id="i-tag" viewBox="0 0 24 24">
-      <path d="M20.59 13.41 12 22l-9-9V3h10l7.59 7.59a2 2 0 010 2.82z"/>
-      <circle cx="7.5" cy="7.5" r="1.5"/>
-    </symbol>
-    <symbol id="i-monitor" viewBox="0 0 24 24">
-      <rect x="2" y="3" width="20" height="14" rx="2"/>
-      <path d="M8 21h8M12 17v4"/>
-    </symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9"/>
-      <path d="M3 12h18"/>
-      <path d="M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>
-    </symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24">
-      <rect x="8" y="8" width="12" height="12" rx="2"/>
-      <path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>
-    </symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9"/>
-      <path d="M12 7v5l3 2"/>
-    </symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24">
-      <rect x="3" y="11" width="18" height="10" rx="2"/>
-      <path d="M7 11V7a5 5 0 0110 0v4"/>
-    </symbol>
   </svg>
 
-  <div class="page-bg" aria-hidden="true"></div>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#inicio" aria-label="SQLite Studio, volver al inicio">
-        <img class="brand-icon" src="assets/icon.png" width="34" height="34" alt="">
-        <span class="brand-text">SQLite Studio <span class="brand-sub">para VS Code</span></span>
+  <div class="site-shell">
+    <header class="site-header wrap">
+      <a class="brand" href="#top" aria-label="SQLite Studio, inicio">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-database"></use></svg>
+        <span>SQLite Studio</span>
       </a>
 
       <nav class="main-nav" aria-label="Navegación principal">
-        <a href="#caracteristicas">Características</a>
+        <a href="#capacidades">Capacidades</a>
         <a href="#capturas">Capturas</a>
-        <a href="#seguridad">Seguridad</a>
+        <a href="#detalles">Detalles</a>
         <a href="#instalacion">Instalación</a>
       </nav>
 
-      <a class="btn btn-ghost btn-sm header-cta" href="https://github.com/lucasdvillegas/sqlite-vscode-viewer" target="_blank" rel="noopener noreferrer">
-        <svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"></use></svg>
+      <a class="btn btn-outline btn-sm header-cta" href="https://github.com/lucasdvillegas/sqlite-vscode-viewer" target="_blank" rel="noopener noreferrer">
         GitHub
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
       </a>
-    </div>
-  </header>
+    </header>
 
-  <main id="contenido">
-    <!-- HERO -->
-    <section class="hero" id="inicio">
-      <div class="container hero-grid">
+    <main id="contenido">
+      <!-- HERO -->
+      <section class="hero wrap" id="top">
         <div class="hero-copy">
-          <div class="eyebrow-row">
-            <span class="pill pill-green"><span class="status-dot"></span> Extensión open source para VS Code</span>
-            <span class="pill pill-muted">v0.1.0</span>
-          </div>
-          <h1>Tu base <span class="grad-text">SQLite</span>,<br>editable sin salir de VS Code.</h1>
-          <p class="lead">
-            SQLite Studio abre tus archivos <code>.sqlite</code>, <code>.sqlite3</code> y <code>.db</code> en una pestaña.
-            Edita celdas, inserta y elimina filas, revisa la estructura y lanza consultas SQL.
-            Todo en local, gratis y sin cuentas.
-          </p>
+          <h1>Tu base SQLite,<br>editable sin salir<br>de VS Code<span class="lime-dot">.</span></h1>
+          <p class="hero-text">Abre tus archivos <code>.sqlite</code>, <code>.sqlite3</code> y <code>.db</code> en una pestaña. Edita celdas, inserta y elimina filas, y guarda cuando tú decidas.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/lucasdvillegas/sqlite-vscode-viewer" target="_blank" rel="noopener noreferrer">
-              <svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"></use></svg>
-              Ver en GitHub
-            </a>
-            <a class="btn btn-secondary" href="#instalacion">
+            <a class="btn btn-light" href="#instalacion">
               Cómo instalarla
               <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
             </a>
-          </div>
-          <ul class="hero-points" aria-label="Ventajas principales">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> 100% local y offline</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Guardado explícito con <kbd>Ctrl</kbd> + <kbd>S</kbd></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Código abierto · MIT</li>
-          </ul>
-        </div>
-
-        <div class="hero-visual">
-          <div class="shot-glow" aria-hidden="true"></div>
-          <figure class="shot shot-hero">
-            <img src="assets/screenshots/hero.jpg" width="1360" height="906" alt="Interfaz de SQLite Studio dentro de VS Code mostrando la tabla users con una celda editada, el aviso Sin guardar y los botones Guardar, Descartar y Recargar." fetchpriority="high">
-          </figure>
-          <div class="hero-badge-float" aria-hidden="true">
-            <span class="dot dot-amber"></span>
-            Cambios sin guardar
-            <span class="keys"><kbd>Ctrl</kbd><kbd>S</kbd></span>
-          </div>
-          <p class="shot-caption">Vista real de SQLite Studio 0.1.0 dentro de VS Code.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- TRUST STRIP -->
-    <section class="trust" aria-label="Puntos clave">
-      <div class="container">
-        <div class="trust-grid">
-          <div class="trust-item">
-            <span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-database"></use></svg></span>
-            <div class="trust-text">
-              <strong>100% local</strong>
-              <span>Tus datos nunca salen de tu equipo.</span>
-            </div>
-          </div>
-          <div class="trust-item">
-            <span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg></span>
-            <div class="trust-text">
-              <strong>Sin métodos de pago</strong>
-              <span>Todo gratis y open source, con licencia MIT.</span>
-            </div>
-          </div>
-          <div class="trust-item">
-            <span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"></use></svg></span>
-            <div class="trust-text">
-              <strong>Multiplataforma</strong>
-              <span>Windows, macOS y Linux. Sin código nativo.</span>
-            </div>
-          </div>
-          <div class="trust-item">
-            <span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
-            <div class="trust-text">
-              <strong>También en remoto</strong>
-              <span>Funciona en SSH, WSL y Dev Containers.</span>
-            </div>
+            <a class="quiet-link" href="https://github.com/lucasdvillegas/sqlite-vscode-viewer" target="_blank" rel="noopener noreferrer">
+              Código en GitHub
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- FEATURES -->
-    <section class="section" id="caracteristicas">
-      <div class="container">
+        <div class="hero-art">
+          <svg class="art-hero" viewBox="0 0 540 440" role="img" aria-label="Ilustración de una base de datos SQLite con una tabla en edición y acciones para editar, añadir, eliminar y guardar">
+            <!-- órbitas -->
+            <g fill="none" stroke="#f1f2ee" stroke-width="1">
+              <ellipse cx="270" cy="222" rx="232" ry="86" opacity=".18" transform="rotate(-22 270 222)"/>
+              <ellipse cx="270" cy="222" rx="206" ry="122" opacity=".12" transform="rotate(18 270 222)"/>
+              <ellipse cx="270" cy="222" rx="164" ry="152" opacity=".08" transform="rotate(-40 270 222)"/>
+            </g>
+            <circle cx="146" cy="122" r="4" fill="#f1f2ee" opacity=".8"/>
+            <circle cx="412" cy="152" r="3" fill="#b7ff3b"/>
+            <circle cx="130" cy="332" r="2.5" fill="#f1f2ee" opacity=".5"/>
+            <circle cx="378" cy="370" r="4" fill="#b7ff3b"/>
+            <path d="M420 318 L425 330 L437 335 L425 340 L420 352 L415 340 L403 335 L415 330 Z" fill="#f1f2ee" opacity=".9"/>
+            <path d="M114 176 L117.5 185 L127 188.5 L117.5 192 L114 201 L110.5 192 L101 188.5 L110.5 185 Z" fill="#b7ff3b"/>
+
+            <!-- cilindro SQLite -->
+            <g transform="rotate(-8 258 224)">
+              <path d="M174 158 V272 C174 289.7 211.6 304 258 304 C304.4 304 342 289.7 342 272 V158 Z" fill="#f1f2ee"/>
+              <path d="M174 204 C174 221.7 211.6 236 258 236 C304.4 236 342 221.7 342 204 V244 C342 261.7 304.4 276 258 276 C211.6 276 174 261.7 174 244 Z" fill="#b7ff3b"/>
+              <path d="M174 158 V272 C174 289.7 211.6 304 258 304 C304.4 304 342 289.7 342 272 V158" fill="none" stroke="#1b1b1a" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M174 204 C174 221.7 211.6 236 258 236 C304.4 236 342 221.7 342 204" fill="none" stroke="#1b1b1a" stroke-width="2.5"/>
+              <path d="M174 244 C174 261.7 211.6 276 258 276 C304.4 276 342 261.7 342 244" fill="none" stroke="#1b1b1a" stroke-width="2.5"/>
+              <ellipse cx="258" cy="158" rx="84" ry="28" fill="#f1f2ee" stroke="#1b1b1a" stroke-width="2.5"/>
+              <ellipse cx="258" cy="158" rx="54" ry="17" fill="none" stroke="#1b1b1a" stroke-width="2" stroke-dasharray="4 6" opacity=".55"/>
+              <circle cx="258" cy="158" r="7" fill="#b7ff3b" stroke="#1b1b1a" stroke-width="2"/>
+            </g>
+
+            <!-- mini tabla en edición -->
+            <g transform="translate(300 246) rotate(7)">
+              <rect x="0" y="0" width="162" height="96" rx="12" fill="#232321" stroke="#f1f2ee" stroke-width="1.5" stroke-opacity=".7"/>
+              <line x1="0" y1="28" x2="162" y2="28" stroke="#f1f2ee" stroke-opacity=".3"/>
+              <line x1="52" y1="28" x2="52" y2="96" stroke="#f1f2ee" stroke-opacity=".2"/>
+              <line x1="106" y1="28" x2="106" y2="96" stroke="#f1f2ee" stroke-opacity=".2"/>
+              <line x1="0" y1="50" x2="162" y2="50" stroke="#f1f2ee" stroke-opacity=".2"/>
+              <line x1="0" y1="72" x2="162" y2="72" stroke="#f1f2ee" stroke-opacity=".2"/>
+              <rect x="14" y="11" width="26" height="6" rx="3" fill="#f1f2ee" opacity=".8"/>
+              <rect x="64" y="11" width="30" height="6" rx="3" fill="#f1f2ee" opacity=".35"/>
+              <rect x="118" y="11" width="28" height="6" rx="3" fill="#f1f2ee" opacity=".35"/>
+              <rect x="54" y="52" width="50" height="18" rx="3" fill="#b7ff3b"/>
+              <rect x="12" y="57" width="28" height="6" rx="3" fill="#f1f2ee" opacity=".4"/>
+              <rect x="115" y="57" width="30" height="6" rx="3" fill="#f1f2ee" opacity=".4"/>
+              <rect x="12" y="79" width="34" height="6" rx="3" fill="#f1f2ee" opacity=".25"/>
+              <rect x="64" y="79" width="28" height="6" rx="3" fill="#f1f2ee" opacity=".25"/>
+              <rect x="116" y="79" width="26" height="6" rx="3" fill="#f1f2ee" opacity=".25"/>
+              <path d="M64 63 L74 53 L80 59 L70 69 L63 71 Z" fill="#1b1b1a"/>
+              <path d="M128 62 l0 27 7 -7 5 11 6 -3 -5 -11 10 0 z" fill="#f1f2ee" stroke="#1b1b1a" stroke-width="1.4" stroke-linejoin="round"/>
+            </g>
+
+            <!-- stickers flotantes -->
+            <g transform="translate(58 70)">
+              <circle cx="22" cy="22" r="22" fill="#f1f2ee"/>
+              <path d="M14 28 l13 -13 5 5 -13 13 -7 2 z" fill="#1b1b1a"/>
+            </g>
+            <g transform="translate(430 62)">
+              <circle cx="19" cy="19" r="19" fill="#b7ff3b"/>
+              <rect x="16.5" y="8.5" width="5" height="21" rx="2.5" fill="#1b1b1a"/>
+              <rect x="8.5" y="16.5" width="21" height="5" rx="2.5" fill="#1b1b1a"/>
+            </g>
+            <g transform="translate(468 208)">
+              <circle cx="0" cy="0" r="18" fill="#f1f2ee"/>
+              <path d="M-8 -6 H8 M-3 -6 V-9 H3 V-6 M-6 -6 L-5 8 H5 L6 -6 M-2 0 V5 M2 0 V5" fill="none" stroke="#1b1b1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g transform="translate(72 338)">
+              <circle cx="0" cy="0" r="21" fill="#1b1b1a" stroke="#f1f2ee" stroke-opacity=".45" stroke-width="1.5"/>
+              <path d="M0 -11 L10 -7 V1 C10 7 5 11 0 13 C-5 11 -10 7 -10 1 V-7 Z" fill="none" stroke="#f1f2ee" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M-4 1 L-1 4 L5 -3" fill="none" stroke="#b7ff3b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- FACTS -->
+      <section class="facts wrap" aria-label="Datos clave">
+        <ul>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-database"></use></svg> SQLite</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg> VS Code 1.85+</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-monitor"></use></svg> Windows · macOS · Linux</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg> SSH · WSL · Dev Containers</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> MIT</li>
+        </ul>
+      </section>
+
+      <!-- CAPABILITIES -->
+      <section class="section wrap" id="capacidades">
         <div class="section-head">
-          <span class="eyebrow">Características</span>
-          <h2>Todo lo que echas de menos en un visor SQLite.</h2>
-          <p class="lead">No solo mirar: edita, inserta, elimina y guarda tus datos sin abrir otra aplicación ni pagar una suscripción.</p>
+          <span class="tag">Capacidades</span>
+          <p class="section-note">Lo esencial para trabajar con tu base sin abrir otra herramienta: editar, insertar, eliminar y guardar con red de seguridad.</p>
         </div>
 
-        <div class="feature-grid">
-          <article class="feature-card feature-blue">
-            <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></div>
-            <h3>Edición de celdas en línea</h3>
-            <p>Doble clic, escribes y pulsas <kbd>Enter</kbd>. Soporta <code>NULL</code>, cadenas vacías y afinidad de tipos de SQLite; <kbd>Esc</kbd> cancela sin tocar nada.</p>
+        <div class="bento">
+          <article class="bento-card card-dark">
+            <h3><span class="hl">Edición de celdas</span></h3>
+            <p>Doble clic, escribes y pulsas <kbd>Enter</kbd>. Soporta NULL, cadenas vacías y afinidad de tipos; <kbd>Esc</kbd> cancela.</p>
+            <a class="card-link" href="#capturas" data-open-tab="datos">
+              <span class="link-icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+              Ver captura
+            </a>
+            <svg class="bento-art" viewBox="0 0 190 120" aria-hidden="true">
+              <g transform="rotate(-5 95 60)">
+                <rect x="20" y="18" width="150" height="84" rx="12" fill="#222220" stroke="#f1f2ee" stroke-opacity=".5" stroke-width="1.3"/>
+                <line x1="20" y1="42" x2="170" y2="42" stroke="#f1f2ee" stroke-opacity=".28"/>
+                <line x1="70" y1="42" x2="70" y2="102" stroke="#f1f2ee" stroke-opacity=".2"/>
+                <line x1="120" y1="42" x2="120" y2="102" stroke="#f1f2ee" stroke-opacity=".2"/>
+                <line x1="20" y1="62" x2="170" y2="62" stroke="#f1f2ee" stroke-opacity=".2"/>
+                <line x1="20" y1="82" x2="170" y2="82" stroke="#f1f2ee" stroke-opacity=".2"/>
+                <rect x="26" y="27" width="26" height="5" rx="2.5" fill="#f1f2ee" opacity=".75"/>
+                <rect x="76" y="27" width="20" height="5" rx="2.5" fill="#f1f2ee" opacity=".3"/>
+                <rect x="126" y="27" width="24" height="5" rx="2.5" fill="#f1f2ee" opacity=".3"/>
+                <rect x="72" y="64" width="44" height="16" rx="3" fill="#b7ff3b"/>
+                <path d="M80 74 l11 -11 4 4 -11 11 -5 1 z" fill="#1b1b1a"/>
+                <path d="M128 82 l0 25 6 -6 5 10 5 -3 -5 -10 9 0 z" fill="#f1f2ee" stroke="#1b1b1a" stroke-width="1.2" stroke-linejoin="round"/>
+              </g>
+            </svg>
           </article>
 
-          <article class="feature-card feature-green">
-            <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-row-plus"></use></svg></div>
-            <h3>Insertar filas con contexto</h3>
-            <p>Formulario generado desde tu esquema. Elige <em>Por defecto</em>, <em>Valor</em> o <em>NULL</em> por columna; respeta <code>AUTOINCREMENT</code>, <code>DEFAULT</code> y tablas <code>STRICT</code>.</p>
+          <article class="bento-card card-light">
+            <h3>Insertar filas</h3>
+            <p>Un formulario generado desde tu esquema. Elige por columna valor, NULL o el valor por defecto de la tabla.</p>
+            <a class="card-link" href="#capturas" data-open-tab="insertar">
+              <span class="link-icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+              Ver captura
+            </a>
+            <svg class="bento-art" viewBox="0 0 190 120" aria-hidden="true">
+              <g transform="rotate(4 95 60)">
+                <rect x="34" y="16" width="122" height="88" rx="11" fill="#fbfbf8" stroke="#1b1b1a" stroke-width="1.4"/>
+                <rect x="48" y="30" width="94" height="16" rx="8" fill="none" stroke="#1b1b1a" stroke-width="1.2"/>
+                <circle cx="58" cy="38" r="3.2" fill="#b7ff3b" stroke="#1b1b1a" stroke-width="1"/>
+                <rect x="68" y="36" width="38" height="4" rx="2" fill="#1b1b1a" opacity=".4"/>
+                <rect x="48" y="53" width="66" height="14" rx="7" fill="none" stroke="#1b1b1a" stroke-width="1.2" opacity=".65"/>
+                <rect x="56" y="58" width="28" height="4" rx="2" fill="#1b1b1a" opacity=".3"/>
+                <circle cx="136" cy="78" r="14" fill="#b7ff3b" stroke="#1b1b1a" stroke-width="1.4"/>
+                <path d="M136 71 v14 M129 78 h14" stroke="#1b1b1a" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </svg>
           </article>
 
-          <article class="feature-card feature-red">
-            <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></div>
-            <h3>Eliminar filas con seguridad</h3>
-            <p>Selecciona una o varias filas, confirma y listo. Todo ocurre en una transacción atómica que respeta claves foráneas y <code>ON DELETE CASCADE</code>.</p>
+          <article class="bento-card card-light">
+            <h3>Eliminar filas</h3>
+            <p>Selecciona una o varias filas y confirma. El borrado va en una transacción atómica que respeta claves foráneas y cascadas.</p>
+            <a class="card-link" href="#capturas" data-open-tab="datos">
+              <span class="link-icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+              Ver captura
+            </a>
+            <svg class="bento-art" viewBox="0 0 190 120" aria-hidden="true">
+              <g transform="rotate(-4 95 60)">
+                <rect x="28" y="20" width="128" height="80" rx="11" fill="#fbfbf8" stroke="#1b1b1a" stroke-width="1.4"/>
+                <rect x="40" y="32" width="12" height="12" rx="3" fill="none" stroke="#1b1b1a" stroke-width="1.2"/>
+                <rect x="60" y="36" width="46" height="4" rx="2" fill="#1b1b1a" opacity=".4"/>
+                <rect x="36" y="50" width="78" height="15" rx="7" fill="#b7ff3b"/>
+                <rect x="41" y="53" width="9" height="9" rx="2" fill="#1b1b1a"/>
+                <rect x="56" y="56" width="40" height="4" rx="2" fill="#1b1b1a" opacity=".75"/>
+                <rect x="40" y="73" width="12" height="12" rx="3" fill="none" stroke="#1b1b1a" stroke-width="1.2" opacity=".4"/>
+                <rect x="60" y="77" width="34" height="4" rx="2" fill="#1b1b1a" opacity=".25"/>
+                <circle cx="144" cy="78" r="14" fill="#1b1b1a"/>
+                <path d="M138 74 h12 M141 74 v-2.5 h6 v2.5 M140 74 l1 10 h6 l1 -10 M143 77 v4 M146 77 v4" fill="none" stroke="#f1f2ee" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg>
           </article>
 
-          <article class="feature-card feature-amber">
-            <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg></div>
-            <h3>Guarda, descarta, deshace</h3>
-            <p>Los cambios viven en memoria hasta que pulsas <kbd>Ctrl</kbd> + <kbd>S</kbd>. Descarta o recarga con confirmación y usa Deshacer / Rehacer con la pila nativa de VS Code.</p>
-          </article>
-
-          <article class="feature-card feature-purple">
-            <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-columns"></use></svg></div>
-            <h3>Estructura clara</h3>
-            <p>Columnas, tipos, clave primaria, valores por defecto, <code>WITHOUT ROWID</code>, <code>STRICT</code> y el SQL de creación. También claves compuestas y claves <code>BLOB</code>.</p>
-          </article>
-
-          <article class="feature-card feature-cyan">
-            <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg></div>
-            <h3>Consola SQL de solo lectura</h3>
-            <p>Lanza <code>SELECT</code> y <code>PRAGMA</code> con <kbd>Ctrl</kbd> + <kbd>Enter</kbd> y revisa resultados paginados. Ve tus cambios en memoria, pero nunca puede modificar la base.</p>
+          <article class="bento-card card-dark">
+            <h3><span class="hl">Guardar y deshacer</span></h3>
+            <p>Los cambios viven en memoria hasta que pulsas <kbd>Ctrl</kbd>+<kbd>S</kbd>. Deshaz, rehace o descarta con confirmación.</p>
+            <a class="card-link" href="#capturas" data-open-tab="guardar">
+              <span class="link-icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+              Ver captura
+            </a>
+            <svg class="bento-art" viewBox="0 0 190 120" aria-hidden="true">
+              <circle cx="96" cy="60" r="41" fill="none" stroke="#b7ff3b" stroke-width="4" stroke-linecap="round" stroke-dasharray="194 64" transform="rotate(-64 96 60)"/>
+              <path d="M126 13 l19 9 -6 18 z" fill="#b7ff3b"/>
+              <g transform="rotate(-6 96 60)">
+                <rect x="68" y="32" width="56" height="56" rx="10" fill="#f1f2ee"/>
+                <rect x="78" y="42" width="22" height="15" rx="2.5" fill="#1b1b1a"/>
+                <rect x="78" y="64" width="34" height="4.5" rx="2.25" fill="#1b1b1a"/>
+                <rect x="78" y="73" width="22" height="4.5" rx="2.25" fill="#1b1b1a" opacity=".45"/>
+              </g>
+              <circle cx="152" cy="92" r="3" fill="#f1f2ee" opacity=".6"/>
+              <circle cx="42" cy="30" r="4" fill="#b7ff3b"/>
+            </svg>
           </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- SCREENSHOTS / GALLERY -->
-    <section class="section section-alt" id="capturas">
-      <div class="container">
+      <!-- CAPTURAS -->
+      <section class="section wrap" id="capturas">
         <div class="section-head">
-          <span class="eyebrow">Capturas</span>
-          <h2>Así se ve trabajando con tu base.</h2>
-          <p class="lead">Capturas reales de la extensión en VS Code. Cambia de pestaña para explorar cada parte de la interfaz.</p>
+          <span class="tag">Capturas</span>
+          <p class="section-note">La extensión real dentro de VS Code. Cambia de pestaña para verla en acción.</p>
         </div>
 
         <div class="gallery">
           <div class="gallery-tabs" role="tablist" aria-label="Capturas de SQLite Studio">
-            <button type="button" class="gallery-tab" id="tab-datos" role="tab" aria-selected="true" aria-controls="panel-datos" tabindex="0">
-              <span class="tab-num">01</span> Datos
-              <svg class="icon tab-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-            </button>
-            <button type="button" class="gallery-tab" id="tab-insertar" role="tab" aria-selected="false" aria-controls="panel-insertar" tabindex="-1">
-              <span class="tab-num">02</span> Insertar fila
-              <svg class="icon tab-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-            </button>
-            <button type="button" class="gallery-tab" id="tab-estructura" role="tab" aria-selected="false" aria-controls="panel-estructura" tabindex="-1">
-              <span class="tab-num">03</span> Estructura
-              <svg class="icon tab-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-            </button>
-            <button type="button" class="gallery-tab" id="tab-sql" role="tab" aria-selected="false" aria-controls="panel-sql" tabindex="-1">
-              <span class="tab-num">04</span> Consola SQL
-              <svg class="icon tab-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-            </button>
-            <button type="button" class="gallery-tab" id="tab-guardar" role="tab" aria-selected="false" aria-controls="panel-guardar" tabindex="-1">
-              <span class="tab-num">05</span> Guardar y descartar
-              <svg class="icon tab-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-            </button>
-            <button type="button" class="gallery-tab" id="tab-seguro" role="tab" aria-selected="false" aria-controls="panel-seguro" tabindex="-1">
-              <span class="tab-num">06</span> Solo lectura segura
-              <svg class="icon tab-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-            </button>
+            <button type="button" class="gallery-tab" id="tab-datos" role="tab" data-tab="datos" aria-selected="true" aria-controls="panel-datos" tabindex="0">Datos</button>
+            <button type="button" class="gallery-tab" id="tab-insertar" role="tab" data-tab="insertar" aria-selected="false" aria-controls="panel-insertar" tabindex="-1">Insertar fila</button>
+            <button type="button" class="gallery-tab" id="tab-estructura" role="tab" data-tab="estructura" aria-selected="false" aria-controls="panel-estructura" tabindex="-1">Estructura</button>
+            <button type="button" class="gallery-tab" id="tab-sql" role="tab" data-tab="sql" aria-selected="false" aria-controls="panel-sql" tabindex="-1">Consola SQL</button>
+            <button type="button" class="gallery-tab" id="tab-guardar" role="tab" data-tab="guardar" aria-selected="false" aria-controls="panel-guardar" tabindex="-1">Guardar y descartar</button>
+            <button type="button" class="gallery-tab" id="tab-seguro" role="tab" data-tab="seguro" aria-selected="false" aria-controls="panel-seguro" tabindex="-1">Solo lectura</button>
           </div>
 
           <div class="gallery-panels">
             <div class="gallery-panel" id="panel-datos" role="tabpanel" aria-labelledby="tab-datos" tabindex="0">
-              <figure class="shot gallery-shot">
+              <figure class="gallery-frame">
                 <img src="assets/screenshots/data-grid.jpg" width="1360" height="892" alt="Tabla order details abierta en SQLite Studio con la barra de edición, casillas de selección y paginación." loading="lazy">
               </figure>
-              <div class="gallery-caption">
-                <span class="caption-num">01</span>
-                <div>
-                  <h3>Datos: una cuadrícula que sí puedes tocar</h3>
-                  <p>Tablas y vistas en la barra lateral, orden por columna, paginación y selección de filas. La cabecera indica si la base es editable y los cambios pendientes quedan a la vista.</p>
-                </div>
-              </div>
+              <p class="gallery-caption"><strong>Datos.</strong> Tablas y vistas en la barra lateral, orden por columna, paginación y edición en línea. La cabecera indica si la base es editable y si hay cambios pendientes.</p>
             </div>
 
             <div class="gallery-panel" id="panel-insertar" role="tabpanel" aria-labelledby="tab-insertar" tabindex="0" hidden>
-              <figure class="shot gallery-shot">
+              <figure class="gallery-frame">
                 <img src="assets/screenshots/insert-row.jpg" width="1360" height="906" alt="Diálogo Insertar fila de SQLite Studio con modos Por defecto, Valor y NULL para cada columna de la tabla users." loading="lazy">
               </figure>
-              <div class="gallery-caption">
-                <span class="caption-num">02</span>
-                <div>
-                  <h3>Insertar fila: formularios que hablan SQLite</h3>
-                  <p>Los campos se generan desde el esquema real. Elige <em>Por defecto</em> para omitir la columna en el <code>INSERT</code>, <em>Valor</em> para escribir uno nuevo o <em>NULL</em> explícito.</p>
-                </div>
-              </div>
+              <p class="gallery-caption"><strong>Insertar fila.</strong> Los campos salen del esquema real. Elige <em>Por defecto</em> para omitir la columna, <em>Valor</em> para escribir uno nuevo o <em>NULL</em> explícito.</p>
             </div>
 
             <div class="gallery-panel" id="panel-estructura" role="tabpanel" aria-labelledby="tab-estructura" tabindex="0" hidden>
-              <figure class="shot gallery-shot">
-                <img src="assets/screenshots/structure.jpg" width="1360" height="892" alt="Pestaña Estructura mostrando las columnas, clave primaria compuesta, marca WITHOUT ROWID y el SQL de creación de product_tags." loading="lazy">
+              <figure class="gallery-frame">
+                <img src="assets/screenshots/structure.jpg" width="1360" height="892" alt="Pestaña Estructura mostrando las columnas, la clave primaria compuesta, la marca WITHOUT ROWID y el SQL de creación de product_tags." loading="lazy">
               </figure>
-              <div class="gallery-caption">
-                <span class="caption-num">03</span>
-                <div>
-                  <h3>Estructura: cada tabla, sin sorpresas</h3>
-                  <p>Tipos, <code>NOT NULL</code>, clave primaria, valores por defecto, <code>WITHOUT ROWID</code> o <code>STRICT</code> y el SQL original de creación. Perfecto para revisar una base ajena antes de tocarla.</p>
-                </div>
-              </div>
+              <p class="gallery-caption"><strong>Estructura.</strong> Tipos, <code>NOT NULL</code>, clave primaria, valores por defecto, <code>WITHOUT ROWID</code> o <code>STRICT</code> y el SQL original de creación.</p>
             </div>
 
             <div class="gallery-panel" id="panel-sql" role="tabpanel" aria-labelledby="tab-sql" tabindex="0" hidden>
-              <figure class="shot gallery-shot">
+              <figure class="gallery-frame">
                 <img src="assets/screenshots/sql.jpg" width="1360" height="892" alt="Consola SQL de SQLite Studio mostrando una consulta SELECT con resultados paginados y el aviso Solo lectura." loading="lazy">
               </figure>
-              <div class="gallery-caption">
-                <span class="caption-num">04</span>
-                <div>
-                  <h3>Consola SQL: consulta sin riesgo de escribir</h3>
-                  <p>Ejecuta <code>SELECT</code>, <code>PRAGMA</code> o <code>EXPLAIN</code> con <kbd>Ctrl</kbd> + <kbd>Enter</kbd>. La consola trabaja con <code>query_only</code> activado y bloquea cualquier intento de desactivarlo.</p>
-                </div>
-              </div>
+              <p class="gallery-caption"><strong>Consola SQL.</strong> Ejecuta <code>SELECT</code>, <code>PRAGMA</code> o <code>EXPLAIN</code> con <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. Trabaja con <code>query_only</code> activado y no puede modificar la base.</p>
             </div>
 
             <div class="gallery-panel" id="panel-guardar" role="tabpanel" aria-labelledby="tab-guardar" tabindex="0" hidden>
-              <figure class="shot gallery-shot">
+              <figure class="gallery-frame">
                 <img src="assets/screenshots/discard.jpg" width="1360" height="906" alt="Diálogo de confirmación para descartar cambios sin guardar en SQLite Studio." loading="lazy">
               </figure>
-              <div class="gallery-caption">
-                <span class="caption-num">05</span>
-                <div>
-                  <h3>Guardar y descartar: tú decides cuándo se escribe</h3>
-                  <p>Los cambios quedan en memoria hasta que guardas. Descartar o recargar con cambios pendientes siempre pide confirmación, y VS Code marca la pestaña como modificada.</p>
-                </div>
-              </div>
+              <p class="gallery-caption"><strong>Guardar y descartar.</strong> Nada se escribe hasta que guardas. Descartar o recargar con cambios pendientes siempre pide confirmación.</p>
             </div>
 
             <div class="gallery-panel" id="panel-seguro" role="tabpanel" aria-labelledby="tab-seguro" tabindex="0" hidden>
-              <figure class="shot gallery-shot">
+              <figure class="gallery-frame">
                 <img src="assets/screenshots/readonly.jpg" width="1360" height="906" alt="SQLite Studio mostrando un aviso de archivo WAL y el modo solo lectura activado automáticamente." loading="lazy">
               </figure>
-              <div class="gallery-caption">
-                <span class="caption-num">06</span>
-                <div>
-                  <h3>Solo lectura segura: cuando editar sería un riesgo</h3>
-                  <p>Si detecta un <code>-wal</code> pendiente, un archivo de solo lectura o un workspace no confiable, la extensión desactiva la edición, lo explica con claridad y permite seguir consultando.</p>
-                </div>
-              </div>
+              <p class="gallery-caption"><strong>Solo lectura.</strong> Si detecta un <code>-wal</code> pendiente, un archivo de solo lectura o un workspace no confiable, desactiva la edición y explica por qué.</p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- SAFETY -->
-    <section class="section" id="seguridad">
-      <div class="container safety-grid">
-        <div class="safety-copy">
-          <span class="eyebrow">Seguridad</span>
-          <h2>Potente con tus datos.<br>Prudente con tu base.</h2>
-          <p class="lead">Editar una base de datos no debería dar miedo. SQLite Studio trata cada cambio como una transacción y te avisa cuando algo no cuadra.</p>
-
-          <ul class="check-list">
-            <li>
-              <span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-              <div><strong>Transacciones atómicas.</strong> Cada operación va dentro de <code>BEGIN IMMEDIATE … COMMIT</code>; si una fila o una restricción falla, se revierte completa.</div>
-            </li>
-            <li>
-              <span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-              <div><strong>Claves foráneas activas.</strong> <code>PRAGMA foreign_keys = ON</code>: los borrados en cascada se aplican y los que violan una relación se bloquean.</div>
-            </li>
-            <li>
-              <span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-              <div><strong>Modo solo lectura automático.</strong> Con un <code>-wal</code> pendiente, un archivo de solo lectura o un workspace no confiable, la edición se desactiva y se explica por qué.</div>
-            </li>
-            <li>
-              <span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-              <div><strong>La consola SQL nunca escribe.</strong> Ejecuta consultas con <code>query_only</code> activado y bloquea cualquier intento de desactivar esa protección.</div>
-            </li>
-            <li>
-              <span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-              <div><strong>Hot exit incluido.</strong> Si cierras VS Code con cambios sin guardar, SQLite Studio los respalda para recuperarlos al volver.</div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="safety-visual">
-          <figure class="shot shot-safety">
-            <img src="assets/screenshots/errors.jpg" width="1360" height="906" alt="Diálogo de confirmación que muestra un error de clave foránea al intentar eliminar una fila referenciada en la tabla products." loading="lazy">
-          </figure>
-          <div class="code-card" aria-label="Ejemplo de transacción segura">
-            <div class="code-card-head">
-              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="code-card-title">así se aplica tu edición</span>
-            </div>
-            <pre><code><span class="c-key">BEGIN IMMEDIATE</span>;
-<span class="c-key">UPDATE</span> "users" <span class="c-key">SET</span> "name" = ? <span class="c-key">WHERE</span> _rowid_ = ?;
-<span class="c-ok">-- ✓ 1 fila modificada</span>
-<span class="c-key">COMMIT</span>;
-<span class="c-key">PRAGMA</span> query_only = <span class="c-num">ON</span>;</code></pre>
+      <!-- CTA CARD -->
+      <section class="wrap cta-wrap" aria-label="Empieza a probar SQLite Studio">
+        <div class="cta-card">
+          <div class="cta-copy">
+            <h2>¿Lo probamos con tu base?</h2>
+            <p>Haz una copia de tu archivo y ábrela con SQLite Studio. Sin cuentas, sin servidores y sin tocar tu base original.</p>
+            <a class="btn btn-dark" href="#instalacion">
+              Cómo instalarla
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+            </a>
           </div>
-          <p class="visual-note">Los errores de <code>UNIQUE</code>, <code>NOT NULL</code>, <code>CHECK</code>, <code>STRICT</code> o <code>FOREIGN KEY</code> se traducen a mensajes claros en español.</p>
+          <svg class="art-cta" viewBox="0 0 260 200" aria-hidden="true">
+            <g transform="rotate(-18 130 100)" fill="none" stroke="#1b1b1a" opacity=".3">
+              <ellipse cx="130" cy="100" rx="112" ry="46" stroke-width="1.3"/>
+            </g>
+            <g transform="rotate(26 130 100)" fill="none" stroke="#1b1b1a" opacity=".2">
+              <ellipse cx="130" cy="100" rx="100" ry="58" stroke-width="1.3"/>
+            </g>
+            <path d="M196 62 l7 18 19 1 -14 12 4 19 -16 -10 -16 10 4 -19 -14 -12 19 -1 z" fill="#c7c7c0"/>
+            <circle cx="128" cy="98" r="38" fill="#1b1b1a"/>
+            <ellipse cx="115" cy="89" rx="5" ry="8" fill="#f1f2ee"/>
+            <ellipse cx="141" cy="89" rx="5" ry="8" fill="#f1f2ee"/>
+            <path d="M112 109 Q128 122 144 109" fill="none" stroke="#f1f2ee" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70 132 L78 150 L96 158 L78 166 L70 184 L62 166 L44 158 L62 150 Z" fill="#b7ff3b" stroke="#1b1b1a" stroke-width="1.5"/>
+            <circle cx="190" cy="144" r="5" fill="#b7ff3b" stroke="#1b1b1a" stroke-width="1.5"/>
+            <circle cx="166" cy="44" r="3" fill="#1b1b1a"/>
+            <circle cx="52" cy="70" r="3" fill="#1b1b1a" opacity=".5"/>
+          </svg>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- WORKFLOW -->
-    <section class="section section-alt" id="flujo">
-      <div class="container">
-        <div class="section-head center-head">
-          <span class="eyebrow">Flujo de trabajo</span>
-          <h2>De abrir a guardar en tres pasos.</h2>
-          <p class="lead">Sin configuraciones complicadas ni archivos temporales: abres, editas y decides cuándo guardar.</p>
-        </div>
-
-        <ol class="steps">
-          <li class="step-card">
-            <div class="step-top">
-              <span class="step-num">01</span>
-              <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-database"></use></svg></span>
-            </div>
-            <h3>Abre tu base</h3>
-            <p>Doble clic en un <code>.sqlite</code>, <code>.sqlite3</code>, <code>.db</code> o <code>.db3</code>, o elige <strong>SQLite Studio</strong> desde <em>Abrir con…</em>. Tablas, vistas y estructura aparecen al instante.</p>
-          </li>
-          <li class="step-card">
-            <div class="step-top">
-              <span class="step-num">02</span>
-              <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></span>
-            </div>
-            <h3>Edita con doble clic</h3>
-            <p>Cambia celdas, inserta filas o selecciona varias para eliminar. Cada cambio se aplica en memoria y puedes deshacerlo o rehacerlo con los atajos de VS Code.</p>
-          </li>
-          <li class="step-card">
-            <div class="step-top">
-              <span class="step-num">03</span>
-              <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg></span>
-            </div>
-            <h3>Guarda o descarta</h3>
-            <p>Pulsa <kbd>Ctrl</kbd> + <kbd>S</kbd> para escribir el archivo. Si prefieres empezar de cero, descarta los cambios o recarga desde disco con confirmación.</p>
-          </li>
-        </ol>
-
-        <p class="workflow-note">
-          <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
-          Sin cuentas, sin servidores y sin telemetría. Todo ocurre en tu equipo.
-        </p>
-      </div>
-    </section>
-
-    <!-- STATUS -->
-    <section class="section" id="estado">
-      <div class="container">
+      <!-- EN DETALLE -->
+      <section class="section wrap" id="detalles">
         <div class="section-head">
-          <span class="eyebrow">Estado del proyecto</span>
-          <h2>Una base sólida, sin dejar de crecer.</h2>
-          <p class="lead">La versión 0.1.0 ya cubre el día a día de editar una base SQLite. Esto es lo que hay hoy y lo que viene en camino.</p>
+          <span class="tag">En detalle</span>
+          <p class="section-note">Tres cosas que marcan la diferencia cuando la base no es tuya o los datos importan.</p>
         </div>
 
-        <div class="status-grid">
-          <article class="status-card status-ready">
-            <h3><span class="status-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span> Disponible en 0.1.0</h3>
-            <ul>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Edición de celdas, inserción y eliminación de filas.</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Guardado explícito, descartar, recargar, deshacer/rehacer y hot exit.</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Identidad por <code>rowid</code> o clave primaria, incluidas <code>WITHOUT ROWID</code> y claves <code>BLOB</code>.</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Vista de estructura, consola SQL de solo lectura y avisos de modo seguro.</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>63 pruebas unitarias y licencia MIT.</span></li>
-            </ul>
+        <div class="detail-card">
+          <article class="detail-col">
+            <span class="detail-num">01</span>
+            <h3>Estructura clara</h3>
+            <p>Columnas, tipos, claves primarias, <code>WITHOUT ROWID</code>, <code>STRICT</code> y el SQL de creación, sin salir de la pestaña.</p>
+            <a class="detail-link" href="#capturas" data-open-tab="estructura">Ver captura <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
           </article>
-
-          <article class="status-card status-next">
-            <h3><span class="status-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span> En camino</h3>
-            <ul>
-              <li><span>Filtros y búsqueda en la cuadrícula.</span></li>
-              <li><span>Exportar e importar CSV, y exportar SQL.</span></li>
-              <li><span>Crear y editar tablas, índices, vistas y triggers.</span></li>
-              <li><span>Edición de <code>BLOB</code> y textos largos en un editor dedicado.</span></li>
-              <li><span>Tests de integración y publicación en VS Code Marketplace.</span></li>
-            </ul>
+          <article class="detail-col">
+            <span class="detail-num">02</span>
+            <h3>Consola SQL sin escritura</h3>
+            <p>Consulta tus datos con <code>SELECT</code> o <code>PRAGMA</code> y resultados paginados. La conexión SQL está bloqueada en solo lectura.</p>
+            <a class="detail-link" href="#capturas" data-open-tab="sql">Ver captura <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+          </article>
+          <article class="detail-col">
+            <span class="detail-num">03</span>
+            <h3>Modo seguro automático</h3>
+            <p>Con un <code>-wal</code> pendiente, un archivo de solo lectura o un workspace no confiable, la edición se desactiva y se explica.</p>
+            <a class="detail-link" href="#capturas" data-open-tab="seguro">Ver captura <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
           </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- INSTALL -->
-    <section class="section" id="instalacion">
-      <div class="container">
-        <div class="install-panel">
-          <div class="install-head">
-            <div class="section-head">
-              <span class="eyebrow">Instalación</span>
-              <h2>Pruébala hoy mismo.</h2>
-              <p class="lead">Aún no está publicada en VS Code Marketplace: por ahora puedes probarla desde el código fuente o generando el VSIX.</p>
+      <!-- INSTALACIÓN -->
+      <section class="section wrap install" id="instalacion">
+        <div class="section-head">
+          <span class="tag">Instalación</span>
+          <p class="section-note">Aún no está en VS Code Marketplace. Puedes probarla ahora desde el repositorio o generando el VSIX.</p>
+        </div>
+
+        <div class="install-grid">
+          <article class="install-col">
+            <div class="install-head">
+              <span class="install-step">01</span>
+              <h3>Probar en desarrollo</h3>
             </div>
-            <span class="pill pill-amber"><span class="dot dot-amber"></span> v0.1.0 · Marketplace próximamente</span>
-          </div>
-
-          <div class="install-grid">
-            <article class="install-card">
-              <div class="install-card-head">
-                <span class="step-num">01</span>
-                <div>
-                  <h3>Probar en modo desarrollo</h3>
-                  <p>Clona, instala dependencias y pulsa <kbd>F5</kbd> en VS Code.</p>
-                </div>
+            <p>Clona el repositorio, instala dependencias y pulsa <kbd>F5</kbd> en VS Code.</p>
+            <div class="code-block">
+              <div class="code-head">
+                <span>bash / PowerShell</span>
+                <button type="button" class="copy-btn" data-copy>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+                  <span>Copiar</span>
+                </button>
               </div>
-              <div class="code-block">
-                <div class="code-block-head">
-                  <span>bash / PowerShell</span>
-                  <button type="button" class="copy-button" data-copy>
-                    <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
-                    <span>Copiar</span>
-                  </button>
-                </div>
-                <pre><code>git clone https://github.com/lucasdvillegas/sqlite-vscode-viewer.git
+              <pre><code>git clone https://github.com/lucasdvillegas/sqlite-vscode-viewer.git
 cd sqlite-vscode-viewer
 npm install
 npm run sample</code></pre>
-              </div>
-              <p class="install-hint">Abre la carpeta en VS Code y pulsa <kbd>F5</kbd>. Se abrirá una ventana de desarrollo con <code>samples/demo.sqlite</code> listo para probar.</p>
-            </article>
+            </div>
+          </article>
 
-            <article class="install-card">
-              <div class="install-card-head">
-                <span class="step-num">02</span>
-                <div>
-                  <h3>Generar e instalar el VSIX</h3>
-                  <p>Empaqueta la extensión e instálala en tu VS Code.</p>
-                </div>
+          <article class="install-col">
+            <div class="install-head">
+              <span class="install-step">02</span>
+              <h3>Generar e instalar el VSIX</h3>
+            </div>
+            <p>Empaqueta la extensión e instálala en tu VS Code. Requiere VS Code 1.85+ y Node.js 20+.</p>
+            <div class="code-block">
+              <div class="code-head">
+                <span>bash / PowerShell</span>
+                <button type="button" class="copy-btn" data-copy>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+                  <span>Copiar</span>
+                </button>
               </div>
-              <div class="code-block">
-                <div class="code-block-head">
-                  <span>bash / PowerShell</span>
-                  <button type="button" class="copy-button" data-copy>
-                    <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
-                    <span>Copiar</span>
-                  </button>
-                </div>
-                <pre><code>npm run package
+              <pre><code>npm run package
 code --install-extension sqlite-studio-0.1.0.vsix</code></pre>
-              </div>
-              <p class="install-hint">Requiere VS Code <strong>1.85+</strong> y Node.js <strong>20+</strong>. Para desarrollo también puedes ejecutar <code>npm test</code>.</p>
-            </article>
-          </div>
-
-          <div class="install-actions">
-            <a class="btn btn-primary" href="https://github.com/lucasdvillegas/sqlite-vscode-viewer" target="_blank" rel="noopener noreferrer">
-              <svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"></use></svg>
-              Ver repositorio en GitHub
-            </a>
-            <a class="btn btn-secondary" href="https://github.com/lucasdvillegas/sqlite-vscode-viewer/issues" target="_blank" rel="noopener noreferrer">
-              Proponer una mejora
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-            </a>
-          </div>
+            </div>
+          </article>
         </div>
-      </div>
-    </section>
 
-    <!-- FINAL CTA -->
-    <section class="section cta-section">
-      <div class="container">
-        <div class="cta-panel">
-          <div>
-            <span class="eyebrow">Empieza hoy</span>
-            <h2>¿Le damos una oportunidad a tu base de datos?</h2>
-            <p>Es gratis, open source y funciona con tus archivos actuales. Solo necesitas una copia y VS Code.</p>
-          </div>
-          <div class="cta-actions">
-            <a class="btn btn-primary btn-lg" href="https://github.com/lucasdvillegas/sqlite-vscode-viewer" target="_blank" rel="noopener noreferrer">
-              <svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"></use></svg>
-              Ver en GitHub
-            </a>
-            <a class="btn btn-secondary btn-lg" href="#instalacion">Cómo instalarla</a>
-          </div>
+        <div class="install-footer">
+          <span class="status-pill"><i></i> v0.1.0 · Marketplace próximamente</span>
+          <a class="btn btn-light" href="https://github.com/lucasdvillegas/sqlite-vscode-viewer" target="_blank" rel="noopener noreferrer">
+            Ver repositorio en GitHub
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+          </a>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <img src="assets/icon.png" width="36" height="36" alt="">
-          <div>
-            <strong>SQLite Studio</strong>
-            <p>Extensión gratuita y open source para Visual Studio Code.</p>
-          </div>
-        </div>
-        <nav class="footer-nav" aria-label="Enlaces del pie">
-          <a href="https://github.com/lucasdvillegas/sqlite-vscode-viewer" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/lucasdvillegas/sqlite-vscode-viewer/issues" target="_blank" rel="noopener noreferrer">Issues</a>
-          <a href="https://github.com/lucasdvillegas/sqlite-vscode-viewer/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT</a>
-          <a href="#caracteristicas">Características</a>
-          <a href="#instalacion">Instalación</a>
-        </nav>
+    <footer class="site-footer wrap">
+      <div class="footer-brand">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-database"></use></svg>
+        <span>SQLite Studio</span>
       </div>
-      <div class="footer-meta">
-        <p>© 2026 SQLite Studio · Licencia MIT</p>
-        <p class="fineprint">Proyecto independiente sin afiliación con Microsoft ni con SQLite.</p>
-      </div>
-    </div>
-  </footer>
+      <nav class="footer-links" aria-label="Enlaces del pie">
+        <a href="https://github.com/lucasdvillegas/sqlite-vscode-viewer" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/lucasdvillegas/sqlite-vscode-viewer/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/lucasdvillegas/sqlite-vscode-viewer/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>
+      </nav>
+      <p class="footer-copy">© 2026 SQLite Studio</p>
+    </footer>
+  </div>
 </body>
 </html>
