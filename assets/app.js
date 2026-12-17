@@ -132,7 +132,11 @@
       if (label) {
         label.textContent = text;
       }
-      button.classList.toggle('is-copied', copied);
+      if (copied) {
+        button.setAttribute('data-copied', 'true');
+      } else {
+        button.removeAttribute('data-copied');
+      }
     }
 
     button.addEventListener('click', function () {
